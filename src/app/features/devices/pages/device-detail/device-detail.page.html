@@ -1,0 +1,123 @@
+<ion-header class="detail-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/devices"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Device</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="detail-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="detail-wrapper" *ngIf="device as d">
+
+    <!-- Top card -->
+    <ion-card class="device-card">
+      <ion-card-content>
+        <div class="top-row">
+          <div class="icon-wrap">
+            <ion-icon [name]="getDeviceIcon()"></ion-icon>
+          </div>
+          <div class="info">
+            <div class="label">
+              {{ d.label || 'Unnamed device' }}
+            </div>
+            <div class="platform">
+              {{ getPlatformLabel() }}
+            </div>
+            <div class="meta">
+              Device ID:
+              <span class="mono">{{ d.deviceId }}</span>
+            </div>
+            <div class="meta">
+              App version:
+              <span>{{ d.appVersion || 'n/a' }}</span>
+            </div>
+            <div class="meta">
+              Last seen:
+              <span *ngIf="d.lastSeenAt; else neverSeen">
+                {{ d.lastSeenAt | date:'short' }}
+              </span>
+              <ng-template #neverSeen>never</ng-template>
+            </div>
+          </div>
+        </div>
+
+        <ion-badge [color]="d.active ? 'success' : 'medium'" class="status-badge">
+          {{ d.active ? 'Active' : 'Inactive' }}
+        </ion-badge>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Form -->
+    <ion-card class="edit-card">
+      <ion-card-header>
+        <ion-card-title>Device settings</ion-card-title>
+        <ion-card-subtitle>
+          Update the friendly name and capabilities.
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="saveChanges()">
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Label</ion-label>
+            <ion-input formControlName="label"></ion-input>
+          </ion-item>
+
+          <div class="toggles">
+            <ion-item lines="none">
+              <ion-label>Bluetooth support</ion-label>
+              <ion-toggle formControlName="supportsBluetooth"></ion-toggle>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label>NFC support</ion-label>
+              <ion-toggle formControlName="supportsNfc"></ion-toggle>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label>UWB support</ion-label>
+              <ion-toggle formControlName="supportsUwb"></ion-toggle>
+            </ion-item>
+          </div>
+
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">App version</ion-label>
+            <ion-input formControlName="appVersion"></ion-input>
+          </ion-item>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="save-button">
+            Save changes
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Danger zone -->
+    <ion-card class="danger-card">
+      <ion-card-header>
+        <ion-card-title>Danger zone</ion-card-title>
+        <ion-card-subtitle>
+          Deactivate this device if it shouldn’t use your ShareMe account anymore.
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button
+          expand="block"
+          color="danger"
+          fill="outline"
+          (click)="confirmDeactivate()">
+          Deactivate this device
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

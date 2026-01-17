@@ -1,0 +1,80 @@
+<ion-header class="matches-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/activity"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Matches</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="matches-content">
+
+  <div class="gradient-bg"></div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadMatches($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="matches-wrapper">
+
+    <p class="intro">
+      Every time you saved a meaningful encounter, it appears here.
+    </p>
+
+    <!-- Romantic groups (Match Propre) -->
+    <div class="section" *ngIf="romanticGroups.length > 0">
+      <h3>Romantic memories</h3>
+      <ion-list class="group-list">
+        <ion-item *ngFor="let g of romanticGroups">
+          <ion-avatar slot="start">
+            <div class="romantic-avatar">
+              <ion-icon name="heart-outline"></ion-icon>
+            </div>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ g.profileName }}</h2>
+            <p>
+              {{ g.totalMatches }} match(es) ·
+              first: {{ g.firstMatchAt | date:'shortDate' }} ·
+              last: {{ g.lastMatchAt | date:'shortDate' }}
+            </p>
+            <p class="token-type">
+              Mode: {{ g.tokenType }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <!-- All matches -->
+    <div class="section">
+      <h3>All match events</h3>
+
+      <ion-list *ngIf="matches.length > 0" class="matches-list">
+        <ion-item *ngFor="let m of matches">
+          <ion-icon slot="start" name="sparkles-outline" class="match-icon"></ion-icon>
+          <ion-label>
+            <h2>Match event</h2>
+            <p>{{ m.matchedAt | date:'medium' }}</p>
+            <p class="coords" *ngIf="m.latitude && m.longitude">
+              {{ m.latitude | number:'1.4-4' }}, {{ m.longitude | number:'1.4-4' }}
+            </p>
+            <p class="location" *ngIf="m.locationLabel">
+              {{ m.locationLabel }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="empty-state" *ngIf="!loading && matches.length === 0">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        <h3>No matches yet</h3>
+        <p>
+          When you start saving special encounters, they’ll appear here.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

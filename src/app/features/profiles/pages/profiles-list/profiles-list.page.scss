@@ -1,0 +1,246 @@
+.profiles-header {
+  --background: #050816;
+  --color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+
+  ion-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  ion-button {
+    --color: #a5b4fc;
+  }
+}
+
+.profiles-content {
+  --background: transparent;
+  position: relative;
+}
+
+/* Fond dégradé comme sur la page de login */
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #6366f1 0, transparent 55%),
+  radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
+  #020617;
+  z-index: -1;
+}
+
+.page-header {
+  padding: 16px 16px 8px;
+  color: #e5e7eb;
+
+  h2 {
+    margin: 6px 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}
+
+.loading-state {
+  padding: 32px 16px;
+  text-align: center;
+  color: #cbd5f5;
+
+  ion-spinner {
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+}
+
+.empty-state {
+  padding: 40px 20px 24px;
+  text-align: center;
+  color: #e5e7eb;
+
+  .empty-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 24px;
+    margin: 0 auto 16px;
+    background: rgba(15, 23, 42, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+
+    ion-icon {
+      font-size: 34px;
+      color: #38bdf8;
+    }
+  }
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .primary-btn {
+    --border-radius: 18px;
+    --background: linear-gradient(135deg, #6366f1, #06b6d4);
+    --box-shadow: 0 12px 32px rgba(59, 130, 246, 0.5);
+  }
+}
+
+.cards-wrapper {
+  padding: 8px 12px 24px;
+}
+
+ion-list {
+  background: transparent;
+}
+
+.profile-card {
+  margin: 10px 4px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  cursor: pointer;
+
+  .card-main {
+    display: flex;
+    padding: 14px 14px 8px;
+  }
+
+  .avatar-wrapper {
+    margin-right: 12px;
+  }
+
+  .avatar-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 18px;
+    background: radial-gradient(circle at top left, #4f46e5, #0ea5e9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    color: #e5e7eb;
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.6);
+  }
+
+  .card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  .chip-default {
+    --background: rgba(22, 163, 74, 0.15);
+    --color: #bbf7d0;
+    height: 22px;
+
+    ion-icon {
+      font-size: 14px;
+    }
+
+    ion-label {
+      font-size: 11px;
+    }
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+    gap: 6px;
+
+    .type-badge {
+      --background: rgba(30, 64, 175, 0.6);
+      --color: #dbeafe;
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .meta-text {
+      font-size: 12px;
+      color: #9ca3af;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #cbd5f5;
+      opacity: 0.9;
+
+      ion-icon {
+        font-size: 14px;
+        color: #38bdf8;
+      }
+    }
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 0 10px 10px;
+
+    ion-button {
+      --border-radius: 999px;
+      --padding-start: 10px;
+      --padding-end: 10px;
+      font-size: 12px;
+      height: 30px;
+    }
+
+    ion-button[fill='outline'] {
+      --border-color: rgba(129, 140, 248, 0.9);
+      --color: #bfdbfe;
+    }
+  }
+}
+
+ion-fab-button {
+  --background: linear-gradient(135deg, #6366f1, #06b6d4);
+  --box-shadow: 0 12px 32px rgba(59, 130, 246, 0.7);
+}

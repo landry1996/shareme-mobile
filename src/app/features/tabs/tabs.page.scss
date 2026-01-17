@@ -1,0 +1,28 @@
+.tabs-bar {
+  --background: rgba(15, 23, 42, 0.98);
+  --border-color: rgba(148, 163, 184, 0.18);
+  border-top: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+
+  ion-tab-button {
+    --color: #9ca3af;
+    --color-selected: #e5e7eb;
+
+    ion-icon {
+      font-size: 20px;
+    }
+
+    ion-label {
+      font-size: 11px;
+      letter-spacing: .03em;
+    }
+
+    &.tab-selected {
+      --color: #e5e7eb;
+
+      ion-icon {
+        color: #e5e7eb;
+      }
+    }
+  }
+}

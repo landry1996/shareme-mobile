@@ -1,0 +1,7 @@
+{
+  "name": "shareme-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

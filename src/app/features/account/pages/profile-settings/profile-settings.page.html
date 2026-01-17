@@ -1,0 +1,71 @@
+<ion-header class="ps-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/account"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ps-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="ps-wrapper">
+
+    <ion-card class="ps-card">
+      <ion-card-header>
+        <ion-card-title>Your profile</ion-card-title>
+        <ion-card-subtitle>
+          This is the identity shown on your ShareMe cards and activity.
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="save()">
+
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Display name</ion-label>
+            <ion-input formControlName="displayName"></ion-input>
+          </ion-item>
+
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">First name</ion-label>
+            <ion-input formControlName="firstName"></ion-input>
+          </ion-item>
+
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Last name</ion-label>
+            <ion-input formControlName="lastName"></ion-input>
+          </ion-item>
+
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Avatar URL</ion-label>
+            <ion-input formControlName="avatarUrl"></ion-input>
+          </ion-item>
+
+          <ion-item fill="outline" class="input-item">
+            <ion-label>Preferred language</ion-label>
+            <ion-select formControlName="preferredLanguage">
+              <ion-select-option
+                *ngFor="let l of languages"
+                [value]="l.code">
+                {{ l.label }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="save-button">
+            Save changes
+          </ion-button>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

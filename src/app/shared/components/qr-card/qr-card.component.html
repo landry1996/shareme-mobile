@@ -1,0 +1,57 @@
+<ion-card class="qr-card">
+  <ion-card-header>
+    <ion-card-title>{{ title }}</ion-card-title>
+    <ion-card-subtitle *ngIf="subtitle">
+      {{ subtitle }}
+    </ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <div class="qr-wrapper">
+      <!--
+        👉 Ici tu pourras plugger une vraie lib de QR (ex: ngx-qrcode2)
+        Pour l’instant on fait un faux QR “stylé”.
+      -->
+      <div class="qr-fake">
+        <div class="qr-square q1"></div>
+        <div class="qr-square q2"></div>
+        <div class="qr-square q3"></div>
+        <div class="qr-square q4"></div>
+        <div class="qr-grid"></div>
+      </div>
+    </div>
+
+    <div class="meta" *ngIf="token">
+      <div class="row">
+        <span class="label">Token</span>
+        <span class="value token">{{ token }}</span>
+      </div>
+
+      <div class="row">
+        <span class="label">Usage</span>
+        <span class="value">{{ remainingUsesLabel }}</span>
+      </div>
+
+      <div class="row">
+        <span class="label">Expiry</span>
+        <span class="value" [class.expired]="isExpired">
+          {{ expiresLabel }}
+        </span>
+      </div>
+
+      <div class="status-pill" [class.expired]="isExpired">
+        <ion-icon [name]="isExpired ? 'time-outline' : 'flash-outline'"></ion-icon>
+        <span>
+          {{ isExpired ? 'Expired QR' : 'Active QR' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="meta" *ngIf="!token">
+      <p class="no-token">
+        No QR token generated yet for this profile.<br />
+        Use the <strong>Share</strong> tab to create one.
+      </p>
+    </div>
+  </ion-card-content>
+</ion-card>

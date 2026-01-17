@@ -1,0 +1,103 @@
+<ion-header class="plans-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/account"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Plans</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="plans-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="plans-wrapper">
+
+    <div class="title-block">
+      <h2>Choose your ShareMe plan</h2>
+      <p>
+        Start with Free, upgrade to Pro when you need advanced analytics and power-user features.
+      </p>
+    </div>
+
+    <div class="cards-grid">
+      <ion-card
+        class="plan-card"
+        *ngFor="let p of plans"
+        [class.current]="isCurrent(p)"
+        (click)="selectPlan(p)">
+
+        <ion-card-header>
+          <div class="header-top">
+            <div class="name-block">
+              <div class="plan-label">
+                {{ p.type === 'PRO' ? 'Pro' : 'Free' }}
+              </div>
+              <div class="plan-display">{{ p.displayName }}</div>
+            </div>
+            <ion-badge [color]="getBadgeColor(p)">
+              {{ isCurrent(p) ? 'Current' : 'Available' }}
+            </ion-badge>
+          </div>
+
+          <ion-card-subtitle>{{ p.description }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="limits">
+            <div class="limit-item">
+              <span>Profiles</span>
+              <strong>{{ p.maxProfiles === 0 ? 'Unlimited' : p.maxProfiles }}</strong>
+            </div>
+            <div class="limit-item">
+              <span>Devices</span>
+              <strong>{{ p.maxDevices === 0 ? 'Unlimited' : p.maxDevices }}</strong>
+            </div>
+            <div class="limit-item">
+              <span>Active tokens</span>
+              <strong>{{ p.maxActiveTokens === 0 ? 'Unlimited' : p.maxActiveTokens }}</strong>
+            </div>
+          </div>
+
+          <ion-list lines="none" class="features">
+            <ion-item>
+              <ion-icon [name]="p.dynamicQr ? 'checkmark-circle' : 'close-circle'" slot="start"></ion-icon>
+              <ion-label>Dynamic QR</ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon [name]="p.analyticsAccess ? 'checkmark-circle' : 'close-circle'" slot="start"></ion-icon>
+              <ion-label>Analytics & activity dashboard</ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon [name]="p.matchMemory ? 'checkmark-circle' : 'close-circle'" slot="start"></ion-icon>
+              <ion-label>Match memory (romantic / business)</ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon [name]="p.multiLanguageQr ? 'checkmark-circle' : 'close-circle'" slot="start"></ion-icon>
+              <ion-label>Multi-language QR</ion-label>
+            </ion-item>
+          </ion-list>
+
+          <div class="highlights" *ngIf="p.highlights?.length">
+            <div class="hl-title">Highlights</div>
+            <ul>
+              <li *ngFor="let h of p.highlights">{{ h }}</li>
+            </ul>
+          </div>
+
+          <ion-button
+            expand="block"
+            class="choose-button"
+            [color]="isCurrent(p) ? 'medium' : 'primary'">
+            {{ isCurrent(p) ? 'Current plan' : 'Switch to this plan' }}
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+
+</ion-content>

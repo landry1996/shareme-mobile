@@ -1,0 +1,137 @@
+.login-content {
+  --background: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dégradé d’arrière-plan style “neon” */
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #7b5cff 0, transparent 55%),
+  radial-gradient(circle at bottom right, #00d4ff 0, transparent 55%),
+  #050815;
+  z-index: -1;
+}
+
+.logo-container {
+  text-align: center;
+  padding-top: 52px;
+  padding-bottom: 16px;
+  color: #ffffff;
+
+  .logo-circle {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.6);
+
+    ion-icon {
+      font-size: 32px;
+      color: #00e5ff;
+    }
+  }
+
+  .app-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin: 0;
+  }
+
+  .app-subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+}
+
+.card-container {
+  padding: 0 16px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+
+  ion-card-header {
+    padding-bottom: 4px;
+
+    ion-card-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    ion-card-subtitle {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+  }
+
+  ion-card-content {
+    padding-top: 12px;
+  }
+}
+
+.input-item {
+  --background: rgba(15, 23, 42, 0.7);
+  --border-radius: 18px;
+  margin-bottom: 8px;
+
+  ion-label {
+    color: #9ca3af;
+  }
+
+  ion-input {
+    color: #e5e7eb;
+  }
+
+  ion-button {
+    --color: #9ca3af;
+  }
+}
+
+.login-button {
+  margin-top: 16px;
+  --border-radius: 18px;
+  --background: linear-gradient(135deg, #6366f1, #06b6d4);
+  --box-shadow: 0 10px 25px rgba(59, 130, 246, 0.45);
+}
+
+.error-message {
+  color: #f97373;
+  font-size: 12px;
+  margin-bottom: 4px;
+  margin-left: 4px;
+}
+
+.helper-links,
+.register-line {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #9ca3af;
+
+  .link-button {
+    background: none;
+    border: none;
+    color: #38bdf8;
+    padding: 0 4px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,144 @@
+.ucc-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: radial-gradient(circle at top left, #111827, #020617);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: #e5e7eb;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+  margin: 10px 0;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+
+  &.selected {
+    border-color: rgba(59, 130, 246, 0.95);
+    box-shadow: 0 16px 35px rgba(56, 189, 248, 0.45);
+  }
+
+  &.compact {
+    .contact-row {
+      display: none;
+    }
+
+    ion-card-content {
+      padding-bottom: 10px;
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .glow-border {
+    position: absolute;
+    inset: -40%;
+    background:
+      radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.18), transparent 60%),
+      radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.18), transparent 60%);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  ion-card-content {
+    position: relative;
+  }
+
+  .top-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #4f46e5, #22d3ee);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .initials {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+  }
+
+  .info {
+    flex: 1;
+    min-width: 0;
+
+    .primary {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .secondary {
+      margin-top: 3px;
+      font-size: 13px;
+      color: #9ca3af;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chips-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+
+      .chip {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: rgba(15, 23, 42, 0.7);
+      }
+
+      .chip-type {
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: #a5b4fc;
+      }
+
+      .chip-lang {
+        color: #6ee7b7;
+      }
+
+      .chip-default {
+        color: #facc15;
+        border-color: rgba(250, 204, 21, 0.5);
+      }
+    }
+  }
+
+  .contact-row {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #cbd5f5;
+
+      ion-icon {
+        font-size: 14px;
+        color: #a5b4fc;
+      }
+    }
+  }
+}

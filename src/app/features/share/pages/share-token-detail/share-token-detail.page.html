@@ -1,0 +1,99 @@
+<ion-header class="detail-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/share"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Share link</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="detail-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="loading-state" *ngIf="loading && !profile">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading share link...</p>
+  </div>
+
+  <ng-container *ngIf="profile">
+
+    <div class="title-block">
+      <h2>{{ profile.displayName }}</h2>
+      <p>
+        This is the public card people see when they scan this QR.
+      </p>
+    </div>
+
+    <ion-card class="public-card">
+      <ion-card-content>
+        <!-- pseudo UCC public -->
+        <div class="top-row">
+          <div class="avatar-circle">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+          <div class="info">
+            <h3>{{ profile.displayName }}</h3>
+            <p *ngIf="profile.company || profile.jobTitle">
+              <span *ngIf="profile.company">{{ profile.company }}</span>
+              <span *ngIf="profile.company && profile.jobTitle"> · </span>
+              <span *ngIf="profile.jobTitle">{{ profile.jobTitle }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="lines">
+          <div class="line" *ngIf="profile.phoneNumber">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>{{ profile.phoneNumber }}</span>
+          </div>
+          <div class="line" *ngIf="profile.whatsappNumber">
+            <ion-icon name="logo-whatsapp"></ion-icon>
+            <span>{{ profile.whatsappNumber }}</span>
+          </div>
+          <div class="line" *ngIf="profile.email">
+            <ion-icon name="mail-outline"></ion-icon>
+            <span>{{ profile.email }}</span>
+          </div>
+          <div class="line" *ngIf="profile.instagram">
+            <ion-icon name="logo-instagram"></ion-icon>
+            <span>{{ profile.instagram }}</span>
+          </div>
+          <div class="line" *ngIf="profile.facebook">
+            <ion-icon name="logo-facebook"></ion-icon>
+            <span>{{ profile.facebook }}</span>
+          </div>
+          <div class="line" *ngIf="profile.website">
+            <ion-icon name="globe-outline"></ion-icon>
+            <span>{{ profile.website }}</span>
+          </div>
+        </div>
+
+        <div class="notes" *ngIf="profile.notes">
+          {{ profile.notes }}
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="qr-section">
+      <h3>QR code</h3>
+      <p>
+        You can show this QR to someone to share your card instantly.
+      </p>
+
+      <div class="qr-box">
+        <ion-icon name="qr-code-outline"></ion-icon>
+      </div>
+
+      <ion-button
+        expand="block"
+        color="danger"
+        fill="outline"
+        (click)="revoke()">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Revoke this link
+      </ion-button>
+    </div>
+  </ng-container>
+
+</ion-content>

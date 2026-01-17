@@ -1,0 +1,153 @@
+.matches-header {
+  --background: #050816;
+  --color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  ion-back-button {
+    --color: #a5b4fc;
+  }
+}
+
+.matches-content {
+  --background: transparent;
+  position: relative;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #6366f1 0, transparent 55%),
+  radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
+  #020617;
+  z-index: -1;
+}
+
+.matches-wrapper {
+  padding: 12px 16px 24px;
+  max-width: 540px;
+  margin: 0 auto;
+  color: #e5e7eb;
+}
+
+.intro {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 4px 0 10px;
+}
+
+.section {
+  margin-top: 12px;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+/* Romantic groups */
+.group-list {
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.92);
+
+  ion-item {
+    --background: transparent;
+  }
+
+  .romantic-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: radial-gradient(circle at top left, #ec4899, #f97316);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 26px rgba(185, 28, 28, 0.8);
+
+    ion-icon {
+      font-size: 22px;
+      color: #fefce8;
+    }
+  }
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 12px;
+    color: #cbd5f5;
+  }
+
+  .token-type {
+    font-size: 11px;
+    color: #f9a8d4;
+  }
+}
+
+/* All matches */
+.matches-list {
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.92);
+  margin-top: 6px;
+
+  ion-item {
+    --background: transparent;
+  }
+
+  .match-icon {
+    color: #f97316;
+  }
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 12px;
+    color: #cbd5f5;
+  }
+
+  .coords {
+    font-size: 11px;
+    color: #9ca3af;
+  }
+
+  .location {
+    font-size: 11px;
+    color: #fbbf24;
+  }
+}
+
+.empty-state {
+  margin-top: 24px;
+  text-align: center;
+  color: #cbd5f5;
+
+  ion-icon {
+    font-size: 48px;
+    color: #f97316;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}

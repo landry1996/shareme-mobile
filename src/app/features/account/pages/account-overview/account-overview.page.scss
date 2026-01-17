@@ -1,0 +1,205 @@
+.account-header {
+  --background: #050816;
+  --color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.account-content {
+  --background: transparent;
+  position: relative;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #6366f1 0, transparent 55%),
+  radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
+  #020617;
+  z-index: -1;
+}
+
+.account-wrapper {
+  padding: 12px 16px 24px;
+  max-width: 540px;
+  margin: 0 auto;
+  color: #e5e7eb;
+}
+
+/* User card */
+
+.user-card {
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+
+  .user-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: radial-gradient(circle at top left, #4f46e5, #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .initials {
+      font-size: 24px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+  }
+
+  .info {
+    flex: 1;
+
+    .name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .plan-pill {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.25);
+      font-size: 11px;
+
+      .plan-type {
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        color: #bfdbfe;
+      }
+
+      .plan-name {
+        font-weight: 600;
+        color: #e5e7eb;
+      }
+    }
+  }
+
+  .actions-row {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    ion-button {
+      --border-radius: 16px;
+      --padding-start: 10px;
+      --padding-end: 10px;
+    }
+  }
+}
+
+/* Usage card */
+
+.usage-card {
+  margin-top: 14px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-card-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  ion-card-subtitle {
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .usage-row {
+    margin-top: 10px;
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+
+      .value {
+        color: #cbd5f5;
+      }
+    }
+
+    .bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+
+      .bar-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #4f46e5, #06b6d4);
+        transition: width 0.3s ease;
+      }
+    }
+  }
+}
+
+/* Plan highlights */
+
+.plan-card {
+  margin-top: 14px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-card-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  ion-card-subtitle {
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  ion-list {
+    margin-top: 4px;
+
+    ion-item {
+      --background: transparent;
+      --padding-start: 0;
+
+      ion-icon {
+        color: #a855f7;
+      }
+
+      ion-label {
+        font-size: 13px;
+      }
+    }
+  }
+}

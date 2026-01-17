@@ -1,0 +1,142 @@
+.share-header {
+  --background: #050816;
+  --color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  ion-button {
+    --color: #a5b4fc;
+  }
+}
+
+.share-content {
+  --background: transparent;
+  position: relative;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #6366f1 0, transparent 55%),
+  radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
+  #020617;
+  z-index: -1;
+}
+
+.share-wrapper {
+  padding: 12px 16px 24px;
+  max-width: 520px;
+  margin: 0 auto;
+  color: #e5e7eb;
+}
+
+.intro-block {
+  margin-bottom: 12px;
+
+  h2 {
+    margin: 4px 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}
+
+.generator-card {
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.95);
+  margin-bottom: 16px;
+
+  ion-card-title {
+    font-size: 17px;
+  }
+
+  ion-card-subtitle {
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}
+
+.form-item {
+  --background: transparent;
+  margin-bottom: 8px;
+
+  ion-label {
+    color: #cbd5f5;
+  }
+
+  ion-input {
+    color: #e5e7eb;
+  }
+}
+
+.error {
+  margin: 2px 4px 6px;
+  font-size: 11px;
+  color: #f97373;
+}
+
+.generate-btn {
+  margin-top: 12px;
+  --border-radius: 18px;
+  --background: linear-gradient(135deg, #6366f1, #06b6d4);
+  --box-shadow: 0 12px 32px rgba(59, 130, 246, 0.7);
+}
+
+.recent-block {
+  margin-top: 10px;
+
+  .recent-header h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .recent-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}
+
+.token-list {
+  margin-top: 6px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.92);
+
+  ion-item {
+    --background: transparent;
+  }
+
+  .expires {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+}
+
+.qr-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: radial-gradient(circle at top left, #4f46e5, #0ea5e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.8);
+
+  ion-icon {
+    font-size: 20px;
+    color: #e5e7eb;
+  }
+}

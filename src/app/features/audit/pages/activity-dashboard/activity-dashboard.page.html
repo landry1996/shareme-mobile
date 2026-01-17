@@ -1,0 +1,138 @@
+<ion-header class="activity-header">
+  <ion-toolbar>
+    <ion-title>Activity</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="activity-content">
+
+  <div class="gradient-bg"></div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadDashboard($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="activity-wrapper">
+
+    <div class="title-block">
+      <h2>Your ShareMe footprint</h2>
+      <p>
+        See how your QR is used across scans, devices and matches.
+      </p>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stat-row">
+      <ion-card class="stat-card primary">
+        <ion-card-content>
+          <div class="label">Recent scans</div>
+          <div class="value">{{ getTotalScans() }}</div>
+          <div class="hint">last {{ getTotalScans() }} events</div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card secondary">
+        <ion-card-content>
+          <div class="label">Recent matches</div>
+          <div class="value">{{ getTotalMatches() }}</div>
+          <div class="hint">connections created</div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card tertiary">
+        <ion-card-content>
+          <div class="label">Devices</div>
+          <div class="value">{{ getUniqueDevices() }}</div>
+          <div class="hint">devices that scanned you</div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Devices chips -->
+    <div class="section" *ngIf="deviceStats.length > 0">
+      <div class="section-header">
+        <h3>Devices used to scan your QR</h3>
+        <p>
+          Where your card lives in the wild.
+        </p>
+      </div>
+      <div class="device-chips">
+        <div class="chip" *ngFor="let d of deviceStats">
+          <div class="chip-icon">
+            <ion-icon [name]="d.scannerDeviceType === 'PHONE' ? 'phone-portrait-outline' : 'tablet-portrait-outline'"></ion-icon>
+          </div>
+          <div class="chip-info">
+            <div class="line1">
+              {{ d.scannerPlatform }} · {{ d.scannerDeviceType }}
+            </div>
+            <div class="line2">
+              {{ d.totalScans }} scans · last: {{ d.lastScanAt | date:'short' }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent scans -->
+    <div class="section">
+      <div class="section-header actionable">
+        <div>
+          <h3>Recent scans</h3>
+          <p *ngIf="recentScans.length === 0">
+            No scan recorded yet. Share your QR to see activity here.
+          </p>
+        </div>
+        <ion-button size="small" fill="clear" (click)="goToScans()" [disabled]="recentScans.length === 0">
+          View all
+          <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <ion-list *ngIf="recentScans.length > 0" class="activity-list">
+        <ion-item *ngFor="let s of recentScans">
+          <ion-icon slot="start" name="scan-outline" class="scan-icon"></ion-icon>
+          <ion-label>
+            <h2>{{ s.scannerPlatform || 'Unknown platform' }} · {{ s.scannerDeviceType || 'Device' }}</h2>
+            <p>
+              {{ s.scannedAt | date:'short' }}
+            </p>
+            <p class="coords" *ngIf="s.latitude && s.longitude">
+              {{ s.latitude | number:'1.4-4' }}, {{ s.longitude | number:'1.4-4' }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <!-- Recent matches -->
+    <div class="section">
+      <div class="section-header actionable">
+        <div>
+          <h3>Recent matches</h3>
+          <p *ngIf="recentMatches.length === 0">
+            Once you start saving encounters, they will appear here.
+          </p>
+        </div>
+        <ion-button size="small" fill="clear" (click)="goToMatches()" [disabled]="recentMatches.length === 0">
+          View all
+          <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <ion-list *ngIf="recentMatches.length > 0" class="activity-list">
+        <ion-item *ngFor="let m of recentMatches">
+          <ion-icon slot="start" name="heart-outline" class="match-icon"></ion-icon>
+          <ion-label>
+            <h2>Match event</h2>
+            <p>At {{ m.matchedAt | date:'short' }}</p>
+            <p class="coords" *ngIf="m.latitude && m.longitude">
+              {{ m.latitude | number:'1.4-4' }}, {{ m.longitude | number:'1.4-4' }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+  </div>
+
+</ion-content>

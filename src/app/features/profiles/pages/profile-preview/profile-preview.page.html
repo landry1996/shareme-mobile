@@ -1,0 +1,55 @@
+<ion-header class="preview-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profiles"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Card preview</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="goToEdit()" [disabled]="!profile">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="preview-content">
+
+  <div class="gradient-bg"></div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading && !profile">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading card...</p>
+  </div>
+
+  <!-- Contenu une fois chargé -->
+  <ng-container *ngIf="profile">
+
+    <div class="page-header">
+      <h2>{{ profile.name }}</h2>
+      <p>
+        This is how others will see your ShareMe card when they scan your QR.
+      </p>
+    </div>
+
+    <div class="preview-wrapper">
+
+      <!-- Carte UCC réutilisable -->
+      <app-ucc-card [profile]="profile"></app-ucc-card>
+
+      <!-- Carte QR dynamique -->
+      <app-qr-card
+        title="Share this card"
+        [token]="currentToken?.token"
+        [expiresAt]="currentToken?.expiresAt"
+        [maxUses]="currentToken?.maxUses"
+        [usedCount]="currentToken?.usedCount">
+      </app-qr-card>
+
+    </div>
+
+  </ng-container>
+
+</ion-content>

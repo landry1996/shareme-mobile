@@ -1,0 +1,73 @@
+<ion-content [fullscreen]="true" class="onboarding-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="top-area">
+    <div class="badge">
+      <ion-icon name="sparkles-outline"></ion-icon>
+      <span>New • Smart Contact Sharing</span>
+    </div>
+
+    <h1 class="title">
+      One QR. <br />
+      All your worlds.
+    </h1>
+
+    <p class="subtitle">
+      Share your professional, social or romantic profiles with a single smart QR code.
+      You choose what people see, every time.
+    </p>
+  </div>
+
+  <div class="card-preview">
+    <div class="ucc-card">
+      <div class="avatar-circle">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div class="card-info">
+        <div class="name-line">
+          <span class="name">Naomi Watanabe</span>
+          <span class="badge-pill">PRO</span>
+        </div>
+        <span class="role">Product Designer · Tokyo</span>
+        <span class="link">@shareme.naomi</span>
+      </div>
+      <div class="qr-mini">
+        <ion-icon name="qr-code-outline"></ion-icon>
+      </div>
+    </div>
+
+    <div class="chips-row">
+      <div class="chip">
+        <ion-icon name="briefcase-outline"></ion-icon>
+        <span>Business</span>
+      </div>
+      <div class="chip">
+        <ion-icon name="heart-outline"></ion-icon>
+        <span>Dating mode</span>
+      </div>
+      <div class="chip">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        <span>Ghost share</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <ion-button
+      expand="block"
+      class="primary-btn"
+      (click)="goToRegister()">
+      Get started
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      fill="clear"
+      class="secondary-btn"
+      (click)="goToLogin()">
+      I already have an account
+    </ion-button>
+  </div>
+
+</ion-content>

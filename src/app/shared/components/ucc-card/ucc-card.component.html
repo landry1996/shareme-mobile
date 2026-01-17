@@ -1,0 +1,55 @@
+<ion-card
+  class="ucc-card"
+  [class.selected]="selected"
+  [class.compact]="compact"
+  (click)="onClick()">
+
+  <div class="glow-border"></div>
+
+  <ion-card-content>
+    <div class="top-row">
+      <div class="avatar">
+        <ng-container *ngIf="profile.photoUrl; else initialsBlock">
+          <img [src]="profile.photoUrl" alt="profile" />
+        </ng-container>
+        <ng-template #initialsBlock>
+          <div class="initials">{{ initials }}</div>
+        </ng-template>
+      </div>
+
+      <div class="info">
+        <div class="primary">
+          {{ primaryLine }}
+        </div>
+        <div class="secondary" *ngIf="secondaryLine">
+          {{ secondaryLine }}
+        </div>
+
+        <div class="chips-row">
+          <span class="chip chip-type">{{ typeLabel }}</span>
+          <span class="chip chip-lang" *ngIf="profile.language">
+            {{ profile.language | uppercase }}
+          </span>
+          <span class="chip chip-default" *ngIf="profile.isDefault">
+            Default
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-row" *ngIf="!compact">
+      <div class="contact-item" *ngIf="profile.phoneNumber">
+        <ion-icon name="call-outline"></ion-icon>
+        <span>{{ profile.phoneNumber }}</span>
+      </div>
+      <div class="contact-item" *ngIf="profile.email">
+        <ion-icon name="mail-outline"></ion-icon>
+        <span>{{ profile.email }}</span>
+      </div>
+      <div class="contact-item" *ngIf="profile.instagram">
+        <ion-icon name="logo-instagram"></ion-icon>
+        <span>@{{ profile.instagram }}</span>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>

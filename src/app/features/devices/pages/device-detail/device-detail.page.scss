@@ -1,0 +1,168 @@
+.detail-header {
+  --background: #050816;
+  --color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  ion-back-button {
+    --color: #a5b4fc;
+  }
+}
+
+.detail-content {
+  --background: transparent;
+  position: relative;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #6366f1 0, transparent 55%),
+  radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
+  #020617;
+  z-index: -1;
+}
+
+.detail-wrapper {
+  padding: 12px 16px 24px;
+  max-width: 540px;
+  margin: 0 auto;
+  color: #e5e7eb;
+}
+
+.device-card {
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+  position: relative;
+
+  .top-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .icon-wrap {
+    width: 60px;
+    height: 60px;
+    border-radius: 20px;
+    background: radial-gradient(circle at top left, #4f46e5, #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 16px 32px rgba(37, 99, 235, 0.9);
+
+    ion-icon {
+      font-size: 30px;
+      color: #e5e7eb;
+    }
+  }
+
+  .info {
+    flex: 1;
+
+    .label {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .platform {
+      font-size: 13px;
+      color: #a5b4fc;
+      margin-top: 2px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 2px;
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+        font-size: 11px;
+      }
+    }
+  }
+
+  .status-badge {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+  }
+}
+
+.edit-card {
+  margin-top: 14px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-card-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  ion-card-subtitle {
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .input-item {
+    --background: rgba(15, 23, 42, 0.7);
+    --border-radius: 18px;
+    margin-bottom: 10px;
+
+    ion-label {
+      color: #9ca3af;
+    }
+
+    ion-input {
+      color: #e5e7eb;
+    }
+  }
+
+  .toggles {
+    margin: 6px 0 4px;
+
+    ion-item {
+      --background: transparent;
+
+      ion-label {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .save-button {
+    margin-top: 10px;
+    --border-radius: 18px;
+    --background: linear-gradient(135deg, #6366f1, #06b6d4);
+    --box-shadow: 0 10px 25px rgba(59, 130, 246, 0.45);
+  }
+}
+
+.danger-card {
+  margin-top: 14px;
+  border-radius: 22px;
+  background: rgba(30, 64, 175, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+
+  ion-card-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  ion-card-subtitle {
+    font-size: 13px;
+    color: #fecaca;
+  }
+
+  ion-button {
+    margin-top: 6px;
+    --border-radius: 18px;
+  }
+}

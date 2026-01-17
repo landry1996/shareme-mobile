@@ -1,0 +1,125 @@
+<ion-header class="account-header">
+  <ion-toolbar>
+    <ion-title>Account</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="account-content">
+
+  <div class="gradient-bg"></div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadData($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="account-wrapper" *ngIf="user">
+
+    <!-- Carte utilisateur + plan -->
+    <ion-card class="user-card">
+      <ion-card-content>
+        <div class="user-row">
+          <div class="avatar">
+            <img *ngIf="user.avatarUrl; else initials"
+                 [src]="user.avatarUrl"
+                 alt="avatar">
+            <ng-template #initials>
+              <div class="initials">
+                {{ (user.firstName || user.username || user.email || 'U').charAt(0) | uppercase }}
+              </div>
+            </ng-template>
+          </div>
+
+          <div class="info">
+            <div class="name">
+              {{ user.firstName || user.username || user.email }}
+            </div>
+            <div class="sub">
+              {{ user.email }}
+            </div>
+            <div class="plan-pill" *ngIf="plan">
+              <span class="plan-type">
+                {{ user.accountType === 'PRO' ? 'Pro' : 'Free' }} plan
+              </span>
+              <span class="plan-name">
+                {{ plan.displayName }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <ion-button size="small" fill="outline" (click)="goToProfileSettings()">
+            Profile settings
+          </ion-button>
+          <ion-button size="small" (click)="goToPlans()">
+            Manage plan
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Usage -->
+    <ion-card class="usage-card" *ngIf="usage">
+      <ion-card-header>
+        <ion-card-title>Usage</ion-card-title>
+        <ion-card-subtitle>
+          How much of your ShareMe resources you are currently using.
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="usage-row">
+          <div class="label-row">
+            <span>Profiles</span>
+            <span class="value">{{ getUsageLabel(usage.profiles) }}</span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill" [style.width.%]="getUsagePercent(usage.profiles)"></div>
+          </div>
+        </div>
+
+        <div class="usage-row">
+          <div class="label-row">
+            <span>Devices</span>
+            <span class="value">{{ getUsageLabel(usage.devices) }}</span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill" [style.width.%]="getUsagePercent(usage.devices)"></div>
+          </div>
+        </div>
+
+        <div class="usage-row">
+          <div class="label-row">
+            <span>Active QR tokens</span>
+            <span class="value">{{ getUsageLabel(usage.shareTokens) }}</span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill" [style.width.%]="getUsagePercent(usage.shareTokens)"></div>
+          </div>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Plan highlights -->
+    <ion-card class="plan-card" *ngIf="plan">
+      <ion-card-header>
+        <ion-card-title>Plan highlights</ion-card-title>
+        <ion-card-subtitle>
+          What your current plan unlocks.
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item *ngFor="let h of plan.highlights">
+            <ion-icon name="sparkles-outline" slot="start"></ion-icon>
+            <ion-label>{{ h }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

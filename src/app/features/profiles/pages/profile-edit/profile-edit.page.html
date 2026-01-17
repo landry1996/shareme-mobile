@@ -1,0 +1,130 @@
+<ion-header class="edit-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profiles"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{ isNew ? 'New card' : 'Edit card' }}</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="save()" [disabled]="form.invalid || saving">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        {{ isNew ? 'Create' : 'Save' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="edit-content">
+
+  <div class="gradient-bg"></div>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <ion-list lines="full" class="edit-list">
+
+      <!-- Type -->
+      <ion-item>
+        <ion-label>Card type</ion-label>
+        <ion-select formControlName="type" interface="popover">
+          <ion-select-option value="PRO">Professional</ion-select-option>
+          <ion-select-option value="PRIVATE">Private</ion-select-option>
+          <ion-select-option value="SOCIAL">Social</ion-select-option>
+          <ion-select-option value="DATING">Dating</ion-select-option>
+          <ion-select-option value="EVENT">Event</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Name -->
+      <ion-item>
+        <ion-label position="floating">Card name</ion-label>
+        <ion-input formControlName="name"></ion-input>
+      </ion-item>
+      <div
+        class="error-message"
+        *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+        Name is required (max 80 characters).
+      </div>
+
+
+      <!-- Company / Job -->
+      <ion-item>
+        <ion-label position="floating">Company</ion-label>
+        <ion-input formControlName="company"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Job title</ion-label>
+        <ion-input formControlName="jobTitle"></ion-input>
+      </ion-item>
+
+      <!-- Contact info -->
+      <ion-list-header>
+        <ion-label>Contact details</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-label position="floating">Phone</ion-label>
+        <ion-input formControlName="phoneNumber"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">WhatsApp</ion-label>
+        <ion-input formControlName="whatsappNumber"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input formControlName="email" type="email"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Website</ion-label>
+        <ion-input formControlName="website"></ion-input>
+      </ion-item>
+
+      <!-- Social -->
+      <ion-list-header>
+        <ion-label>Social</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-label position="floating">Instagram</ion-label>
+        <ion-input formControlName="instagram"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Facebook</ion-label>
+        <ion-input formControlName="facebook"></ion-input>
+      </ion-item>
+
+      <!-- Address -->
+      <ion-item>
+        <ion-label position="floating">Address</ion-label>
+        <ion-textarea formControlName="address" autoGrow="true"></ion-textarea>
+      </ion-item>
+
+      <!-- Notes -->
+      <ion-item>
+        <ion-label position="floating">Notes</ion-label>
+        <ion-textarea formControlName="notes" autoGrow="true"></ion-textarea>
+      </ion-item>
+
+      <!-- Language -->
+      <ion-item>
+        <ion-label position="floating">Default language (e.g. en, fr, ja)</ion-label>
+        <ion-input formControlName="language"></ion-input>
+      </ion-item>
+
+    </ion-list>
+
+    <div class="bottom-actions">
+      <ion-button expand="block" type="submit" [disabled]="form.invalid || saving">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        {{ isNew ? 'Create card' : 'Save changes' }}
+      </ion-button>
+    </div>
+
+  </form>
+
+</ion-content>

@@ -1,0 +1,142 @@
+.preview-content {
+  --background: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fond dégradé néon, cohérent avec les autres écrans */
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, #7b5cff 0, transparent 55%),
+    radial-gradient(circle at bottom right, #00d4ff 0, transparent 55%),
+    #050815;
+  z-index: -1;
+}
+
+/* HEADER */
+.preview-header {
+  ion-toolbar {
+    --background: rgba(15, 23, 42, 0.96);
+    --color: #e5e7eb;
+    --border-color: rgba(148, 163, 184, 0.25);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+
+    ion-title {
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    ion-button {
+      --color: #9ca3af;
+    }
+  }
+}
+
+/* Etat de chargement */
+.loading-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5f5;
+  text-align: center;
+
+  ion-spinner {
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+}
+
+/* Header de la page */
+.page-header {
+  padding: 18px 20px 4px;
+  color: #e5e7eb;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}
+
+/* Wrapper général pour la preview UCC + QR */
+.preview-wrapper {
+  padding: 8px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  /* Légère animation d’apparition */
+  animation: fadeInUp 0.35s ease-out;
+
+  app-ucc-card,
+  app-qr-card {
+    display: block;
+  }
+}
+
+/* Layout responsive : side-by-side sur grands écrans */
+@media (min-width: 768px) {
+  .preview-wrapper {
+    flex-direction: row;
+    align-items: flex-start;
+
+    app-ucc-card,
+    app-qr-card {
+      flex: 1 1 0;
+    }
+
+    app-qr-card {
+      max-width: 360px;
+    }
+  }
+}
+
+/* Optionnel : léger “breathing” effect sur le QR pour attirer l’œil */
+.preview-wrapper app-qr-card {
+  animation: floatQr 4s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatQr {
+  0% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 24px 55px rgba(15, 23, 42, 0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+  }
+}

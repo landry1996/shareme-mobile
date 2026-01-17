@@ -1,0 +1,73 @@
+.ps-header {
+  --background: #050816;
+  --color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  ion-back-button {
+    --color: #a5b4fc;
+  }
+}
+
+.ps-content {
+  --background: transparent;
+  position: relative;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #6366f1 0, transparent 55%),
+  radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
+  #020617;
+  z-index: -1;
+}
+
+.ps-wrapper {
+  padding: 12px 16px 24px;
+  max-width: 540px;
+  margin: 0 auto;
+  color: #e5e7eb;
+}
+
+.ps-card {
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+
+  ion-card-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  ion-card-subtitle {
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .input-item {
+    --background: rgba(15, 23, 42, 0.7);
+    --border-radius: 18px;
+    margin-top: 10px;
+
+    ion-label {
+      color: #9ca3af;
+    }
+
+    ion-input {
+      color: #e5e7eb;
+    }
+  }
+
+  .save-button {
+    margin-top: 18px;
+    --border-radius: 18px;
+    --background: linear-gradient(135deg, #6366f1, #06b6d4);
+    --box-shadow: 0 10px 25px rgba(59, 130, 246, 0.45);
+  }
+}

@@ -1,0 +1,83 @@
+<ion-content [fullscreen]="true" class="login-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="logo-container">
+    <div class="logo-circle">
+      <ion-icon name="qr-code-outline"></ion-icon>
+    </div>
+    <h1 class="app-title">ShareMe</h1>
+    <p class="app-subtitle">
+      Your universal contact card. One QR, all your worlds.
+    </p>
+  </div>
+
+  <div class="card-container">
+    <ion-card class="login-card">
+      <ion-card-header>
+        <ion-card-title>Welcome back</ion-card-title>
+        <ion-card-subtitle>Sign in to manage your digital cards</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Email or username</ion-label>
+            <ion-input
+              formControlName="emailOrUsername"
+              type="text"
+              autocomplete="username">
+            </ion-input>
+          </ion-item>
+
+          <div class="error-message" *ngIf="form.controls.emailOrUsername.touched && form.controls.emailOrUsername.invalid">
+            This field is required.
+          </div>
+
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Password</ion-label>
+            <ion-input
+              formControlName="password"
+              [type]="passwordVisible ? 'text' : 'password'"
+              autocomplete="current-password">
+            </ion-input>
+            <ion-button
+              fill="clear"
+              slot="end"
+              size="small"
+              type="button"
+              (click)="togglePasswordVisibility()">
+              <ion-icon [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+
+          <div class="error-message" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+            Password is required (min 6 characters).
+          </div>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="login-button"
+            [disabled]="form.invalid">
+            Sign in
+          </ion-button>
+        </form>
+
+        <div class="helper-links">
+          <button type="button" class="link-button">
+            Forgot password?
+          </button>
+        </div>
+
+        <div class="register-line">
+          <span>New here?</span>
+          <button type="button" class="link-button" (click)="goToRegister()">
+            Create a ShareMe account
+          </button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

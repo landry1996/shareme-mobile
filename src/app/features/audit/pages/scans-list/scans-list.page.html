@@ -1,0 +1,52 @@
+<ion-header class="scans-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/activity"></ion-back-button>
+    </ion-buttons>
+    <ion-title>All scans</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="scans-content">
+
+  <div class="gradient-bg"></div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadScans($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="scans-wrapper">
+
+    <p class="intro">
+      Every time someone scanned one of your ShareMe QR codes, it appears here.
+    </p>
+
+    <ion-list *ngIf="scans.length > 0" class="scans-list">
+      <ion-item *ngFor="let s of scans">
+        <ion-icon slot="start" name="scan-outline" class="scan-icon"></ion-icon>
+        <ion-label>
+          <h2>{{ s.scannerPlatform || 'Unknown platform' }} · {{ s.scannerDeviceType || 'Device' }}</h2>
+          <p>
+            {{ s.scannedAt | date:'medium' }}
+          </p>
+          <p class="meta">
+            Device ID: {{ s.scannerDeviceId || 'n/a' }}
+          </p>
+          <p class="coords" *ngIf="s.latitude && s.longitude">
+            {{ s.latitude | number:'1.4-4' }}, {{ s.longitude | number:'1.4-4' }}
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <div class="empty-state" *ngIf="!loading && scans.length === 0">
+      <ion-icon name="scan-outline"></ion-icon>
+      <h3>No scans yet</h3>
+      <p>
+        Once people start scanning your QR, you’ll see live activity here.
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

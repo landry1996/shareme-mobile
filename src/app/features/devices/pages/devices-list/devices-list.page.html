@@ -1,0 +1,67 @@
+<ion-header class="devices-header">
+  <ion-toolbar>
+    <ion-title>Devices</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="devices-content">
+
+  <div class="gradient-bg"></div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadDevices($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="devices-wrapper">
+
+    <div class="title-block">
+      <h2>Your connected devices</h2>
+      <p>
+        Every phone or tablet that scanned your ShareMe QR and registered with your account.
+      </p>
+    </div>
+
+    <ion-list *ngIf="devices.length > 0" class="devices-list">
+      <ion-item
+        button
+        detail="true"
+        *ngFor="let d of devices"
+        (click)="openDevice(d)">
+
+        <div slot="start" class="device-icon">
+          <ion-icon [name]="getDeviceIcon(d)"></ion-icon>
+        </div>
+
+        <ion-label>
+          <div class="line1">
+            {{ d.label || 'Unnamed device' }}
+          </div>
+          <div class="line2">
+            {{ getPlatformLabel(d) }}
+          </div>
+          <div class="line3">
+            Last seen:
+            <span *ngIf="d.lastSeenAt; else neverSeen">
+              {{ d.lastSeenAt | date:'short' }}
+            </span>
+            <ng-template #neverSeen>never</ng-template>
+          </div>
+        </ion-label>
+
+        <ion-badge slot="end" [color]="d.active ? 'success' : 'medium'">
+          {{ d.active ? 'Active' : 'Inactive' }}
+        </ion-badge>
+      </ion-item>
+    </ion-list>
+
+    <div class="empty-state" *ngIf="!loading && devices.length === 0">
+      <ion-icon name="phone-portrait-outline"></ion-icon>
+      <h3>No devices yet</h3>
+      <p>
+        When a device registers with your ShareMe account, it will appear here.
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

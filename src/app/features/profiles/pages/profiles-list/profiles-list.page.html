@@ -1,0 +1,71 @@
+<ion-header class="profiles-header">
+  <ion-toolbar>
+    <ion-title>My cards</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="createProfile()">
+        <ion-icon name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profiles-content">
+
+  <!-- GRADIENT-BG TEMPORAIREMENT SUPPRIMÉ POUR TEST -->
+
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="loadProfiles($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-outline"
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Header texte -->
+  <div class="page-header">
+    <h2>Your contact cards</h2>
+    <p>
+      Create multiple profiles (pro, personal, social, dating…) and choose which one
+      to share with a single QR.
+    </p>
+  </div>
+
+  <!-- État de chargement initial -->
+  <div class="loading-state" *ngIf="loading && profiles.length === 0">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading your cards...</p>
+  </div>
+
+  <!-- État vide -->
+  <div class="empty-state" *ngIf="!loading && profiles.length === 0">
+    <div class="empty-icon">
+      <ion-icon name="id-card-outline"></ion-icon>
+    </div>
+    <h3>No card yet</h3>
+    <p>
+      Start by creating your first ShareMe card. You can have a professional,
+      private, or social card and switch between them.
+    </p>
+    <ion-button expand="block" class="primary-btn" (click)="createProfile()">
+      Create my first card
+    </ion-button>
+  </div>
+
+  <!-- Liste des cartes avec UCC Card -->
+  <div class="cards-wrapper" *ngIf="profiles.length > 0">
+    <app-ucc-card
+      *ngFor="let p of profiles"
+      [profile]="p"
+      (cardClick)="openProfile(p)">
+    </app-ucc-card>
+  </div>
+
+  <!-- FAB pour créer rapidement une carte -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" edge="false">
+    <ion-fab-button (click)="createProfile()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

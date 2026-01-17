@@ -1,0 +1,149 @@
+<ion-content [fullscreen]="true" class="register-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="logo-container">
+    <div class="logo-circle">
+      <ion-icon name="id-card-outline"></ion-icon>
+    </div>
+    <h1 class="app-title">Create your ShareMe</h1>
+    <p class="app-subtitle">
+      One universal contact card for all your worlds.
+    </p>
+  </div>
+
+  <div class="card-container">
+    <ion-card class="register-card">
+      <ion-card-header>
+        <ion-card-title>Sign up</ion-card-title>
+        <ion-card-subtitle>Just a few steps to join ShareMe</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+          <!-- First / Last name -->
+          <div class="row-2">
+            <ion-item fill="outline" class="input-item">
+              <ion-label position="floating">First name</ion-label>
+              <ion-input formControlName="firstName" type="text"></ion-input>
+            </ion-item>
+
+            <ion-item fill="outline" class="input-item">
+              <ion-label position="floating">Last name</ion-label>
+              <ion-input formControlName="lastName" type="text"></ion-input>
+            </ion-item>
+          </div>
+
+          <div class="error-message"
+               *ngIf="(f.firstName.touched && f.firstName.invalid) || (f.lastName.touched && f.lastName.invalid)">
+            First name and last name are required.
+          </div>
+
+          <!-- Username -->
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Username</ion-label>
+            <ion-input formControlName="username" type="text" autocomplete="username"></ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="f.username.touched && f.username.invalid">
+            Username is required.
+          </div>
+
+          <!-- Email -->
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Email</ion-label>
+            <ion-input formControlName="email" type="email" autocomplete="email"></ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="f.email.touched && f.email.invalid">
+            Please enter a valid email.
+          </div>
+
+          <!-- Password -->
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Password</ion-label>
+            <ion-input
+              formControlName="password"
+              [type]="passwordVisible ? 'text' : 'password'"
+              autocomplete="new-password">
+            </ion-input>
+            <ion-button
+              fill="clear"
+              slot="end"
+              size="small"
+              type="button"
+              (click)="togglePasswordVisibility()">
+              <ion-icon [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+          <div class="error-message" *ngIf="f.password.touched && f.password.invalid">
+            Password must be at least 6 characters.
+          </div>
+
+          <!-- Confirm Password -->
+          <ion-item fill="outline" class="input-item">
+            <ion-label position="floating">Confirm password</ion-label>
+            <ion-input
+              formControlName="confirmPassword"
+              [type]="confirmPasswordVisible ? 'text' : 'password'"
+              autocomplete="new-password">
+            </ion-input>
+            <ion-button
+              fill="clear"
+              slot="end"
+              size="small"
+              type="button"
+              (click)="toggleConfirmPasswordVisibility()">
+              <ion-icon [name]="confirmPasswordVisible ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+          <div class="error-message" *ngIf="passwordsMismatch()">
+            Passwords do not match.
+          </div>
+
+          <!-- Account type -->
+          <div class="section-label">Account type</div>
+          <ion-segment formControlName="accountType" mode="ios" class="segment-type">
+            <ion-segment-button value="FREE">
+              <ion-label>Free</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="PRO">
+              <ion-label>Pro</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+          <div class="helper-text">
+            You can upgrade to Pro later at any time.
+          </div>
+
+          <!-- Preferred language -->
+          <div class="section-label">Preferred language</div>
+          <ion-item fill="outline" class="input-item">
+            <ion-label>Language</ion-label>
+            <ion-select formControlName="preferredLanguage" interface="popover">
+              <ion-select-option value="en">English</ion-select-option>
+              <ion-select-option value="fr">Français</ion-select-option>
+              <ion-select-option value="ja">日本語 (Japanese)</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <!-- Submit -->
+          <ion-button
+            expand="block"
+            type="submit"
+            class="register-button"
+            [disabled]="form.invalid || passwordsMismatch()">
+            Create account
+          </ion-button>
+        </form>
+
+        <div class="register-footer">
+          <span>Already have an account?</span>
+          <button type="button" class="link-button" (click)="goToLogin()">
+            Sign in
+          </button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

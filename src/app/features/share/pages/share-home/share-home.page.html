@@ -1,0 +1,161 @@
+<ion-header class="share-header">
+  <ion-toolbar>
+    <ion-title>Share</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="goToSettings()">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="share-content">
+
+  <div class="gradient-bg"></div>
+
+  <div class="share-wrapper">
+
+    <div class="intro-block">
+      <h2>One QR, all your worlds</h2>
+      <p>
+        Select a card, choose the mode, and generate a shareable QR link
+        for your encounters, events, or networking sessions.
+      </p>
+    </div>
+
+    <!-- Bloc génération de token -->
+    <ion-card class="generator-card">
+      <ion-card-header>
+        <ion-card-title>Generate a share link</ion-card-title>
+        <ion-card-subtitle>
+          Choose which card you want to share.
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="shareForm" (ngSubmit)="onGenerateToken()">
+
+          <!-- Profile selection -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">Card to share</ion-label>
+            <ion-select
+              placeholder="Choose a card"
+              formControlName="profileId"
+              interface="popover">
+              <ion-select-option
+                *ngFor="let p of profiles"
+                [value]="p.id">
+                {{ p.name }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <div class="error" *ngIf="shareForm.controls.profileId.touched && shareForm.controls.profileId.invalid">
+            You must select a card.
+          </div>
+
+          <!-- Type -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">Mode</ion-label>
+            <ion-segment formControlName="type">
+              <ion-segment-button value="STANDARD">
+                <ion-label>Standard</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="RENCONTRE">
+                <ion-label>Dating</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="EVENT">
+                <ion-label>Event</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="GHOST">
+                <ion-label>Ghost</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+          </ion-item>
+
+          <!-- Expiration -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">Expires in (hours)</ion-label>
+            <ion-input
+              type="number"
+              formControlName="expiresInHours"
+              min="1"
+              placeholder="24">
+            </ion-input>
+          </ion-item>
+
+          <!-- Max uses -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">Max uses</ion-label>
+            <ion-input
+              type="number"
+              formControlName="maxUses"
+              placeholder="1 (leave empty for unlimited)">
+            </ion-input>
+          </ion-item>
+
+          <!-- Toggles -->
+          <ion-item class="form-item">
+            <ion-label>One-time view</ion-label>
+            <ion-toggle formControlName="oneTimeView"></ion-toggle>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label>Auto delete on use (ghost)</ion-label>
+            <ion-toggle formControlName="autoDeleteOnUse"></ion-toggle>
+          </ion-item>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="generate-btn"
+            [disabled]="shareForm.invalid || generating || loadingProfiles">
+            <ion-icon slot="start" name="qr-code-outline"></ion-icon>
+            Generate QR link
+          </ion-button>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Liste des derniers tokens -->
+    <div class="recent-block">
+      <div class="recent-header">
+        <h3>Recent share links</h3>
+        <p *ngIf="recentTokens.length === 0">
+          No token generated yet. Create your first share link above.
+        </p>
+      </div>
+
+      <ion-list *ngIf="recentTokens.length > 0" class="token-list">
+        <ion-item-sliding *ngFor="let t of recentTokens">
+          <ion-item button detail="true" (click)="onOpenToken(t)">
+            <ion-avatar slot="start">
+              <div class="qr-avatar">
+                <ion-icon name="qr-code-outline"></ion-icon>
+              </div>
+            </ion-avatar>
+
+            <ion-label>
+              <h2>{{ getProfileName(t.profileId) || 'Share token' }}</h2>
+              <p>
+                Token: {{ t.token | slice:0:10 }}...
+              </p>
+              <p class="expires">
+                Expires: {{ t.expiresAt | date:'short' }}
+              </p>
+            </ion-label>
+          </ion-item>
+
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="onRevokeToken(t)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-list>
+    </div>
+
+  </div>
+
+</ion-content>

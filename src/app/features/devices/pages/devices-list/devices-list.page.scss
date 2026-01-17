@@ -1,0 +1,114 @@
+.devices-header {
+  --background: #050816;
+  --color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+
+  ion-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.devices-content {
+  --background: transparent;
+  position: relative;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, #6366f1 0, transparent 55%),
+  radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
+  #020617;
+  z-index: -1;
+}
+
+.devices-wrapper {
+  padding: 12px 16px 24px;
+  max-width: 540px;
+  margin: 0 auto;
+  color: #e5e7eb;
+}
+
+.title-block {
+  margin-bottom: 10px;
+
+  h2 {
+    margin: 4px 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}
+
+.devices-list {
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.92);
+
+  ion-item {
+    --background: transparent;
+  }
+
+  .device-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 14px;
+    background: radial-gradient(circle at top left, #4f46e5, #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.85);
+
+    ion-icon {
+      font-size: 20px;
+      color: #e5e7eb;
+    }
+  }
+
+  .line1 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .line2 {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  .line3 {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 2px;
+  }
+}
+
+.empty-state {
+  margin-top: 40px;
+  text-align: center;
+  color: #cbd5f5;
+
+  ion-icon {
+    font-size: 48px;
+    color: #4f46e5;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+}
